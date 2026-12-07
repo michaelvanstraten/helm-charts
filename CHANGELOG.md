@@ -37,6 +37,8 @@ first.
   whichever DNS provider is in use.
 - `traefik.extraEnv` adds environment variables to the Traefik container, for example
   `GCE_PROJECT` for the `gcloud` provider.
+- `traefik.service.loadBalancerClass` and `gerbil.service.loadBalancerClass` set
+  `spec.loadBalancerClass` on the Services when their type is `LoadBalancer`.
 
 #### Changed
 

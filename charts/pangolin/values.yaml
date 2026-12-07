@@ -1380,6 +1380,10 @@ traefik:
     labels: {} # @schema type: object ; additionalProperties: { type: string }
     externalTrafficPolicy: "" # @schema type: string ; enum: ["", Cluster, Local]
     loadBalancerSourceRanges: [] # @schema type: array ; item: string
+    # -- `spec.loadBalancerClass` of the Service when type=LoadBalancer, for example
+    # `networking.gke.io/l4-regional-external`. Leave empty for the cluster default.
+    # Kubernetes does not allow changing it on an existing LoadBalancer Service.
+    loadBalancerClass: "" # @schema type: string
   config:
     # -- Poll Pangolin's generated Traefik configuration over HTTP.
     # This is how a chart-managed Traefik receives the routers, services and middlewares
@@ -1635,6 +1639,10 @@ gerbil:
     # Leave empty to let the provider assign an IP automatically.
     loadBalancerIP: "" # @schema type: string
     loadBalancerSourceRanges: [] # @schema type: array ; item: string
+    # -- `spec.loadBalancerClass` of the Service when type=LoadBalancer, for example
+    # `networking.gke.io/l4-regional-external`. Leave empty for the cluster default.
+    # Kubernetes does not allow changing it on an existing LoadBalancer Service.
+    loadBalancerClass: "" # @schema type: string
     ports:
       - name: wg1
         port: 51820

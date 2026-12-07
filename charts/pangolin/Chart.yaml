@@ -43,6 +43,8 @@ annotations:
       description: "pangolin.config.flags.allow_local_site_internal_targets, to keep local site targets that point at Pangolin's own services (blocked by default since Pangolin 1.27.2)."
     - kind: added
       description: "traefik.config.acmeDnsProvider selects any lego DNS provider for the chart-managed Traefik's ACME challenge, and traefik.extraEnv passes its settings. Left unset, nothing changes."
+    - kind: added
+      description: "traefik.service.loadBalancerClass and gerbil.service.loadBalancerClass set spec.loadBalancerClass on the LoadBalancer Services."
   artifacthub.io/images: |
     - name: pangolin-dockerhub
       image: docker.io/fosrl/pangolin:1.28.0

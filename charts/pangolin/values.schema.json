@@ -1592,6 +1592,10 @@
                                 "type": "string"
                             }
                         },
+                        "loadBalancerClass": {
+                            "description": "`spec.loadBalancerClass` of the Service when type=LoadBalancer, for example `networking.gke.io/l4-regional-external`. Leave empty for the cluster default. Kubernetes does not allow changing it on an existing LoadBalancer Service.",
+                            "type": "string"
+                        },
                         "loadBalancerIP": {
                             "description": "Fixed IP to request from the cloud provider when type=LoadBalancer. Leave empty to let the provider assign an IP automatically.",
                             "type": "string"
@@ -4528,6 +4532,10 @@
                             "additionalProperties": {
                                 "type": "string"
                             }
+                        },
+                        "loadBalancerClass": {
+                            "description": "`spec.loadBalancerClass` of the Service when type=LoadBalancer, for example `networking.gke.io/l4-regional-external`. Leave empty for the cluster default. Kubernetes does not allow changing it on an existing LoadBalancer Service.",
+                            "type": "string"
                         },
                         "loadBalancerSourceRanges": {
                             "type": "array",
