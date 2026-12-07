@@ -29,6 +29,14 @@ first.
 #### Added
 
 - `pangolin.config.flags.allow_local_site_internal_targets`.
+- `traefik.config.acmeDnsProvider` selects the ACME DNS challenge provider of the
+  chart-managed Traefik by its [lego provider code](https://go-acme.github.io/lego/dns/),
+  so providers other than Cloudflare can be used. Left empty, nothing changes: the
+  Cloudflare DNS challenge is used when `traefik.cloudflare` credentials are configured
+  and the HTTP challenge otherwise. `traefik.config.acmeDelayBeforeCheck` applies to
+  whichever DNS provider is in use.
+- `traefik.extraEnv` adds environment variables to the Traefik container, for example
+  `GCE_PROJECT` for the `gcloud` provider.
 
 #### Changed
 

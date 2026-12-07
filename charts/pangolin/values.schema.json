@@ -4201,9 +4201,13 @@
                             "type": "string"
                         },
                         "acmeDelayBeforeCheck": {
-                            "description": "Seconds to wait before checking DNS propagation. Only used with the Cloudflare DNS challenge (when `traefik.cloudflare` credentials are configured); the HTTP challenge is used otherwise.",
+                            "description": "Seconds to wait before checking DNS propagation. Only used with the DNS challenge.",
                             "type": "integer",
                             "minimum": 0
+                        },
+                        "acmeDnsProvider": {
+                            "description": "ACME DNS challenge provider, as a lego provider code (https://go-acme.github.io/lego/dns/), for example `gcloud` or `route53`. Pass the provider's settings through `traefik.extraEnv`. When empty, the Cloudflare DNS challenge is used if `traefik.cloudflare` credentials are configured, and the HTTP challenge otherwise.",
+                            "type": "string"
                         },
                         "adminPort": {
                             "description": "Admin/dashboard/ping port inside the Traefik Pod.",
@@ -4318,6 +4322,13 @@
                 "enabled": {
                     "description": "Enable built-in Traefik workload. Used mainly when `deployment.type=standalone`.",
                     "type": "boolean"
+                },
+                "extraEnv": {
+                    "description": "Extra environment variables for the Traefik container, for example the settings of the DNS provider selected with `traefik.config.acmeDnsProvider`.",
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
                 },
                 "persistence": {
                     "type": "object",
